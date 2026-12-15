@@ -40,7 +40,7 @@ const PromoOverlay = () => {
   }, []);
 
   const handleVisit = () => {
-    window.open('https://momentscrafter.web.app', '_blank', 'noopener,noreferrer');
+    window.open('https://yourmomentcrafter.web.app', '_blank', 'noopener,noreferrer');
   };
 
   const fadeUp = (delay) => ({
