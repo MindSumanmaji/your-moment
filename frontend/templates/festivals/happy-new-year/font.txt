@@ -1,0 +1,55 @@
+=================================================
+PREMIUM CINEMATIC FONT SETS (3 Fonts Per Set)
+=================================================
+
+Here are 3 handpicked typography sets. Each set is perfectly balanced for a cinematic, luxurious, and emotional storytelling website. 
+
+How to use: 
+1. Copy the HTML link tags and paste them inside your <head> in `index.html`.
+2. Copy the CSS rules and use them in your CSS files or inline styles.
+
+-------------------------------------------------
+SET 1: THE CLASSIC CINEMATIC (Currently Live)
+Vibe: High-end luxury, elegant storytelling, Vogue-style.
+-------------------------------------------------
+HTML LINK:
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+CSS RULES:
+Primary Serif (Headings/Emotional): font-family: 'Cormorant Garamond', serif;
+Secondary Sans (Body/Timers/Buttons): font-family: 'Plus Jakarta Sans', sans-serif;
+Signature Cursive (Special Touch): font-family: 'Mrs Saint Delafield', cursive;
+
+
+-------------------------------------------------
+SET 2: THE MODERN MIDNIGHT
+Vibe: Deep, dramatic, timeless, classic editorial.
+-------------------------------------------------
+HTML LINK:
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+CSS RULES:
+Primary Serif (Headings/Emotional): font-family: 'Playfair Display', serif;
+Secondary Sans (Body/Timers/Buttons): font-family: 'Inter', sans-serif;
+Signature Cursive (Special Touch): font-family: 'Great Vibes', cursive;
+
+
+-------------------------------------------------
+SET 3: THE WARM ROMANCE
+Vibe: Poetic, warm, contemporary classic.
+-------------------------------------------------
+HTML LINK:
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Alex+Brush&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+CSS RULES:
+Primary Serif (Headings/Emotional): font-family: 'Lora', serif;
+Secondary Sans (Body/Timers/Buttons): font-family: 'Montserrat', sans-serif;
+Signature Cursive (Special Touch): font-family: 'Alex Brush', cursive;
+
+=================================================

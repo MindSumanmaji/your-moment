@@ -1,0 +1,220 @@
+/* =============================================
+   Tutorial Section - How It Works
+   ============================================= */
+
+.tutorial-section {
+    --color-bg: #0B1121;
+    --color-surface: #121829;
+    --color-white: #ffffff;
+    --color-white-muted: rgba(255, 255, 255, 0.7);
+    --color-accent: #FF6B9D;
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    padding: 100px 20px 80px;
+    background: var(--color-bg);
+    color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-body);
+    z-index: 2;
+}
+
+/* ---------- Header Area ---------- */
+.tut-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px;
+    position: relative;
+    z-index: 2;
+}
+
+.tut-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: rgba(255, 107, 157, 0.15);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-white);
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 107, 157, 0.2);
+}
+
+.tut-badge svg {
+    color: var(--color-accent);
+}
+
+.tut-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.tut-highlight {
+    color: var(--color-accent);
+}
+
+.tut-subtitle {
+    font-size: clamp(14px, 2vw, 16px);
+    color: var(--color-white-muted);
+    max-width: 500px;
+    line-height: 1.5;
+}
+
+/* ---------- Grid Layout ---------- */
+.tut-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 2;
+    align-items: center;
+}
+
+/* ---------- Video Column ---------- */
+.tut-video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 24px;
+    background: transparent;
+    border: 1px solid rgba(255, 107, 157, 0.4);
+    padding: 0; /* no extra padding! */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 0 0 50px rgba(255, 107, 157, 0.08);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tut-video-wrapper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 107, 157, 0.15);
+}
+
+.tut-video-container {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.tut-video-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ---------- Steps Column ---------- */
+.tut-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tut-step-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.tut-step-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 107, 157, 0.3);
+    transform: translateX(6px);
+}
+
+.tut-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 107, 157, 0.1);
+    border: 1px solid rgba(255, 107, 157, 0.3);
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.tut-step-info h4 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--color-white);
+}
+
+.tut-step-info p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--color-white-muted);
+}
+
+/* ---------- Ambient Glows ---------- */
+.tut-glow-bg {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.06) 0%, transparent 60%);
+    top: 50%;
+    left: -100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ---------- Media Queries ---------- */
+@media (max-width: 992px) {
+    .tut-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tutorial-section {
+        padding: 80px 16px 60px;
+    }
+
+    .tut-header {
+        margin-bottom: 40px;
+    }
+
+    .tut-video-wrapper {
+        border-radius: 16px;
+        padding: 0;
+    }
+
+    .tut-video-container {
+        border-radius: 12px;
+    }
+
+    .tut-play-btn {
+        width: 64px;
+        height: 64px;
+    }
+
+    .tut-step-card {
+        padding: 20px;
+    }
+}

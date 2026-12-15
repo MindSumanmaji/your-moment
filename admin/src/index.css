@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fuchsia-400: #e879f9;
+  --color-fuchsia-500: #d946ef;
+  --color-fuchsia-600: #c026d3;
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+}

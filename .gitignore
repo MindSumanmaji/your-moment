@@ -1,0 +1,76 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+firebase-debug.log*
+firebase-debug.*.log*
+
+# Node / Build
+node_modules
+dist
+dist-ssr
+
+# Firebase
+.firebase/
+.firebaserc
+firebase.json
+.dataconnect
+
+# Testing and Coverage
+coverage
+.nyc_output
+lib-cov
+
+# Environments
+.env
+.env.*
+.env.local
+.env.*.local
+*.local
+# Allow production env — Firebase keys are public (restricted by Firebase rules, not secrecy)
+.env.production
+frontend/.env.production
+# Backend secrets — never commit these
+backend/.env
+backend/serviceAccountKey.json
+backend/*.json
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+backend/venv/
+venv/
+env/
+
+# Generated Vite/React template builds (regenerated on every npm run build)
+frontend/public/templates/
+
+# Editor directories and files
+.vscode/*
+.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Misc caches and history
+.eslintcache
+.npm
+.node_repl_history
+.yarn-integrity
+*.tgz
+
+# Vite internal temp/cache files (auto-generated, never commit)
+*.timestamp-*.mjs
+vite.config.js.timestamp-*
+
+# Legacy/Backup folders
+frontend/Lagecy/

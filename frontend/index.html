@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Force scroll to top on every refresh BEFORE anything renders -->
+  <script>if (history.scrollRestoration) history.scrollRestoration = 'manual'; window.scrollTo(0, 0);</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moment Crafter - Create Interactive Wishes</title>
+  <meta name="description" content="Craft memories, not just messages. Create and share personalized digital moments, templates, and celebrations." />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://momentscrafter.web.app/" />
+  <meta property="og:title" content="Moment Crafter" />
+  <meta property="og:description" content="Craft memories, not just messages. Create and share personalized digital moments, templates, and celebrations." />
+  <meta property="og:image" content="https://momentscrafter.web.app/logo.png" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://momentscrafter.web.app/" />
+  <meta property="twitter:title" content="Moment Crafter" />
+  <meta property="twitter:description" content="Craft memories, not just messages. Create and share personalized digital moments, templates, and celebrations." />
+  <meta property="twitter:image" content="https://momentscrafter.web.app/logo.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@300;400;500;600;700&family=Inter:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,700;1,800&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&family=Montserrat:wght@700;900&family=Roboto+Mono:wght@400;700&family=Dancing+Script:wght@400..700&family=Outfit:wght@300..700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Archivo:wght@300;400;500;600&family=Cinzel+Decorative:wght@400;700&family=Comfortaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Serif+Display&family=EB+Garamond:ital,wght@0,400;1,400&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400;1,400&family=Mrs+Saint+Delafield&family=Nunito:wght@300;400;600&family=Open+Sans:wght@300;400;600&family=Pacifico&family=Patrick+Hand&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;600&family=Satisfy&family=Shantell+Sans:wght@400;600&family=Space+Mono:ital,wght@0,400;1,400&display=swap" />
+  
+  <!-- Font Awesome Deferred -->
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+  <!-- Google Identity Services (One Tap) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Preloader2 Styles (Inlined for instant paint) -->
+  <style>
+    html, body {
+      background-color: #070710;
+      margin: 0;
+      padding: 0;
+    }
+    .preloader2-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 40%, #0f0f1a 0%, #0a0a12 60%, #070710 100%);
+      overflow: hidden;
+      transform-origin: top;
+      will-change: transform, opacity, filter;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
+    }
+    .preloader2-stage {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preloader2-ambient {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 40%, transparent 70%);
+      pointer-events: none;
+      animation: ambientPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes ambientPulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    .preloader2-outer-ring {
+      position: absolute;
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-top-color: rgba(255, 255, 255, 0.08);
+      animation: outerRingSpin 3.2s linear infinite reverse;
+      pointer-events: none;
+    }
+    @keyframes outerRingSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .preloader2-spinner {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.04);
+      border-top-color: rgba(255, 255, 255, 0.85);
+      border-right-color: rgba(255, 255, 255, 0.15);
+      animation: spinnerRotate 0.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.15));
+    }
+    @keyframes spinnerRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .pl-icon {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+    .pl-icon img.pl-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .preloader2-dot {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+    }
+    .preloader2-dot-orbit {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      animation: dotOrbit 4.5s linear infinite;
+      pointer-events: none;
+    }
+    .preloader2-dot-orbit .preloader2-dot {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.25);
+      width: 2.5px;
+      height: 2.5px;
+      box-shadow: 0 0 4px rgba(255, 255, 255, 0.2);
+    }
+    .preloader2-dot-orbit:nth-child(3) {
+      width: 200px;
+      height: 200px;
+      animation-duration: 7s;
+      animation-direction: reverse;
+    }
+    .preloader2-dot-orbit:nth-child(3) .preloader2-dot {
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 3px rgba(255, 255, 255, 0.1);
+    }
+    @keyframes dotOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @media (max-width: 480px) {
+      .preloader2-stage {
+        width: 100px;
+        height: 100px;
+      }
+      .preloader2-outer-ring {
+        width: 130px;
+        height: 130px;
+      }
+      .preloader2-dot-orbit {
+        width: 150px;
+        height: 150px;
+      }
+      .preloader2-dot-orbit:nth-child(3) {
+        width: 170px;
+        height: 170px;
+      }
+      .preloader2-ambient {
+        width: 200px;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Static preloader — renders instantly before React loads -->
+  <div class="preloader2-wrapper" id="preloader-wrapper">
+    <!-- Ambient glow -->
+    <div class="preloader2-ambient" id="ambient"></div>
+
+    <!-- Orbiting dots -->
+    <div class="preloader2-dot-orbit">
+      <div class="preloader2-dot"></div>
+    </div>
+    <div class="preloader2-dot-orbit">
+      <div class="preloader2-dot"></div>
+    </div>
+
+    <!-- Stage -->
+    <div class="preloader2-stage">
+      <div class="preloader2-outer-ring" id="outer-ring"></div>
+      <div class="preloader2-spinner" id="spinner"></div>
+
+      <div class="pl-icon" id="icon-choose">
+        <img src="/preloader/choose.svg" alt="Choose" class="pl-image">
+      </div>
+      <div class="pl-icon" id="icon-customize">
+        <img src="/preloader/customize.svg" alt="Customize" class="pl-image">
+      </div>
+      <div class="pl-icon" id="icon-send">
+        <img src="/preloader/send.svg" alt="Send" class="pl-image">
+      </div>
+    </div>
+  </div>
+
+  <!-- Load GSAP from CDN for the static preloader animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const wrapper = document.getElementById('preloader-wrapper');
+      const spinner = document.getElementById('spinner');
+      const outerRing = document.getElementById('outer-ring');
+      const ambient = document.getElementById('ambient');
+      const iconChoose = document.getElementById('icon-choose');
+      const iconCustomize = document.getElementById('icon-customize');
+      const iconSend = document.getElementById('icon-send');
+
+      // Initialize Timeline
+      const masterTl = gsap.timeline({ repeat: -1 });
+      const soloIcons = [iconChoose, iconCustomize, iconSend];
+
+      // INITIAL STATE
+      masterTl.set(spinner, { scale: 1, opacity: 1 })
+              .set(outerRing, { opacity: 1 });
+
+      // SOLO ICONS one by one
+      soloIcons.forEach((icon, index) => {
+        masterTl.to({}, { duration: 0.8 })
+        .to(spinner, {
+          scale: 0.5, opacity: 0, duration: 0.4, ease: 'power2.in'
+        })
+        .to(outerRing, {
+          opacity: 0.3, duration: 0.3, ease: 'power2.in'
+        }, '-=0.35')
+        .to(ambient, {
+          scale: 1.4, opacity: 1, duration: 0.4, ease: 'power2.out'
+        }, '-=0.3')
+        .fromTo(icon,
+          { opacity: 0, scale: 0.4, rotation: -8 },
+          { opacity: 1, scale: 1, rotation: 0, duration: 0.55, ease: 'power3.out' },
+          '-=0.3'
+        )
+        .to(icon, {
+          scale: 1.04, duration: 0.45, ease: 'power1.inOut', yoyo: true, repeat: 1
+        })
+        .to(ambient, {
+          scale: 1, opacity: 0.5, duration: 0.35, ease: 'power2.in'
+        })
+        .to(icon, {
+          scale: 0.4, opacity: 0, rotation: 8, duration: 0.4, ease: 'power2.in'
+        }, '-=0.2')
+        .fromTo(spinner,
+          { scale: 0.4, opacity: 0 },
+          { scale: 1, opacity: 1, duration: 0.45, ease: 'power3.out' },
+          '-=0.25'
+        )
+        .to(outerRing, {
+          opacity: 1, duration: 0.3, ease: 'power2.out'
+        }, '-=0.3');
+      });
+
+      // ALL 3 TOGETHER
+      masterTl.to({}, { duration: 0.8 })
+      .to(spinner, {
+        scale: 0.5, opacity: 0, duration: 0.4, ease: 'power2.in'
+      })
+      .to(outerRing, {
+        opacity: 0.3, duration: 0.3, ease: 'power2.in'
+      }, '-=0.35')
+      .to(ambient, {
+        scale: 1.6, opacity: 1, duration: 0.5, ease: 'power2.out'
+      }, '-=0.3')
+      .fromTo(iconChoose,
+        { opacity: 0, scale: 0.2, x: 0, rotation: -15 },
+        { opacity: 1, scale: 0.6, x: -75, rotation: 0, duration: 0.5, ease: 'power3.out' },
+        '-=0.25'
+      )
+      .fromTo(iconCustomize,
+        { opacity: 0, scale: 0.2, x: 0, rotation: 0 },
+        { opacity: 1, scale: 0.6, x: 0, rotation: 0, duration: 0.5, ease: 'power3.out' },
+        '-=0.4'
+      )
+      .fromTo(iconSend,
+        { opacity: 0, scale: 0.2, x: 0, rotation: 15 },
+        { opacity: 1, scale: 0.6, x: 75, rotation: 0, duration: 0.5, ease: 'power3.out' },
+        '-=0.4'
+      )
+      .to([iconChoose, iconCustomize, iconSend], {
+        scale: 0.64, duration: 0.4, ease: 'power1.inOut', yoyo: true, repeat: 1, stagger: 0.05
+      })
+      .to(ambient, {
+        scale: 1, opacity: 0.5, duration: 0.35, ease: 'power2.in'
+      })
+      .to(iconChoose, {
+        scale: 0.2, opacity: 0, x: 0, rotation: -10, duration: 0.4, ease: 'power2.in'
+      }, '-=0.2')
+      .to(iconCustomize, {
+        scale: 0.2, opacity: 0, x: 0, duration: 0.4, ease: 'power2.in'
+      }, '-=0.35')
+      .to(iconSend, {
+        scale: 0.2, opacity: 0, x: 0, rotation: 10, duration: 0.4, ease: 'power2.in'
+      }, '-=0.35')
+      .fromTo(spinner,
+        { scale: 0.4, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.45, ease: 'power3.out' },
+        '-=0.2'
+      )
+      .to(outerRing, {
+        opacity: 1, duration: 0.3, ease: 'power2.out'
+      }, '-=0.3');
+
+      masterTl.timeScale(1.25);
+
+      // EXIT LOGIC
+      let pageLoaded = false;
+      let minTimeReady = false;
+      let isDone = false;
+
+      // Minimum wait time is 2.5 seconds (2500ms)
+      setTimeout(() => {
+        minTimeReady = true;
+        checkAndExit();
+      }, 2500);
+
+      // Detect page load
+      const handleLoad = () => {
+        pageLoaded = true;
+        checkAndExit();
+      };
+
+      if (document.readyState === 'complete') {
+        handleLoad();
+      } else {
+        window.addEventListener('load', handleLoad);
+      }
+
+      function checkAndExit() {
+        if (pageLoaded && minTimeReady && !isDone) {
+          isDone = true;
+          masterTl.pause();
+
+          const revealTl = gsap.timeline({
+            onComplete: () => {
+              wrapper.style.display = 'none';
+              wrapper.remove(); // Clean up from DOM
+            }
+          });
+
+          // Clean fade-out transition
+          revealTl.to(
+            [spinner, outerRing, ambient, iconChoose, iconCustomize, iconSend],
+            { opacity: 0, scale: 0.8, duration: 0.4, ease: 'power2.out', stagger: 0.02 },
+            0
+          )
+          .to(wrapper, {
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.inOut'
+          }, 0.15);
+        }
+      }
+    });
+  </script>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

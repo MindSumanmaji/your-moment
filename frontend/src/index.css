@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+/* =========================================
+   Tailwind v4 Theme Registration
+   ========================================= */
+@theme {
+    --color-sun-gold: #FFD700;
+    --color-planet-blue: #4facfe;
+    --color-planet-purple: #a855f7;
+    --color-planet-pink: #f472b6;
+    --color-planet-teal: #00f2fe;
+    --color-cute-yellow: #fde047;
+    --color-dark-space: #0a0a12;
+    --color-deep-space: #050508;
+    --color-star-light: #ffffff;
+    --color-surface: rgba(255, 255, 255, 0.05);
+    --color-surface-border: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   Reset & Base
+   (Tailwind v4 preflight handles margin/padding reset)
+   ========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   Nav Animation
+   ========================================= */
+
+
+.moveLink {
+    opacity: 0;
+    transition: all ease 0.3s;
+}
+
+.link:hover .moveLink {
+    opacity: 1;
+}
+
+.link.mobile-active .moveLink {
+    opacity: 1;
+}
+
+
+
+/* Hide scrollbar on specific elements */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@keyframes moveAnimation {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================================
+   Custom Global Scrollbar
+   ========================================= */
+::-webkit-scrollbar {
+    width: 10px; /* Slim for Desktop */
+}
+
+/* Thicker scrollbar for Mobile for better accessibility */
+@media (max-width: 768px) {
+    ::-webkit-scrollbar {
+        width: 20px;
+    }
+}
+
+::-webkit-scrollbar-track {
+    background: #050508; /* Match deep-space theme */
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f472b6, #a855f7);
+    border-radius: 10px;
+    border: 2px solid #050508;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff00de, #7000ff);
+}
+
+/* Firefox Support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #f472b6 #050508;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #111;
+    color: #f0f0f0;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   CSS Variables (Design Tokens)
+   ========================================= */
+:root {
+    --sun-gold: #FFD700;
+    --planet-blue: #4facfe;
+    --planet-purple: #667eea;
+    --planet-pink: #f093fb;
+    --planet-teal: #00f2fe;
+    --planet-pink: #f472b6;
+    --planet-purple: #a855f7;
+    --love-gradient: linear-gradient(135deg, #f472b6 0%, #a855f7 100%);
+    --cute-yellow: #fde047;
+    --dark-space: #0a0a12;
+    --deep-space: #050508;
+    --star-light: #ffffff;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* Fluid Typography Utilities */
+.fluid-h1 {
+    font-size: clamp(3rem, 15vw, 12rem);
+    line-height: 0.85;
+}
+
+/* =========================================
+   Noise / Grain Overlay
+   ========================================= */
+.noise-overlay {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+}
+
+/* =========================================
+   SVG Viewport Transition Overlay
+   ========================================= */
+.viewport-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.viewport-overlay .overlay-stroke {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(2.5);
+    width: 100%;
+    height: 100%;
+}
+
+.viewport-overlay svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+/* =========================================
+   Categories Explorer
+   ========================================= */
+.categories-explorer {
+    min-height: 100vh !important;
+    padding: 0 !important;
+}
+
+.bento-card {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.title-proposal-celebration {
+    font-size: clamp(1.8rem, 8vw, 2.2rem) !important;
+}
+
+@media (min-width: 768px) {
+    .title-proposal-celebration {
+        font-size: clamp(0.9rem, 2vw, 1.35rem) !important;
+    }
+}
+
+.bento-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    opacity: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 215, 0, 0.03) 45%,
+        rgba(255, 215, 0, 0.06) 50%,
+        rgba(255, 215, 0, 0.03) 55%,
+        transparent 60%
+    );
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.bento-card:hover::after {
+    opacity: 1;
+}
+
+.template-card {
+    will-change: transform, opacity;
+}
+
+/* =========================================
+   Lenis Smooth Scrolling Fixes
+   ========================================= */
+html.lenis-scrolling iframe {
+    pointer-events: none;
+}
+
+/* =========================================
+   Floating Love Elements
+   ========================================= */
+.floating-heart {
+    position: absolute;
+    pointer-events: none;
+    z-index: 100;
+    user-select: none;
+    will-change: transform, opacity;
+    animation: heartFloat linear forwards;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.2) rotate(var(--rotation));
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   Success Modal (Global Override)
+   ========================================= */
+
+.success-card-glow {
+    box-shadow: 0 0 80px rgba(255, 77, 109, 0.15), 0 0 30px rgba(255, 77, 109, 0.1) !important;
+    border: 1px solid rgba(255, 77, 109, 0.2) !important;
+}
+
+.success-headline {
+    font-family: 'Playfair Display', serif !important;
+    font-style: italic !important;
+    font-weight: 800 !important;
+    color: white !important;
+    letter-spacing: -0.02em !important;
+}
+
+.success-sub-headline {
+    color: #ff4d6d !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3em !important;
+    font-size: 10px !important;
+}
+
+.btn-secondary-glass {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    transition: all 0.3s ease !important;
+}
+
+.icon-box-red {
+    width: 64px !important;
+    height: 64px !important;
+    background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%) !important;
+    box-shadow: 0 10px 25px rgba(201, 24, 74, 0.4) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 20px !important;
+}
+
+@keyframes ping-custom {
+  0% { transform: scale(1); opacity: 0.2; }
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-ping-custom {
+  animation: ping-custom 1.5s cubic-bezier(0, 0, 0.2, 1) infinite !important;
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  100% { left: 125%; }
+}
+
+.animate-shine {
+  animation: shine 0.8s ease-in-out forwards !important;
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 2s linear infinite;
+}
