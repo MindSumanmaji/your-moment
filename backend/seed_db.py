@@ -38,7 +38,8 @@ def seed_data():
         {"id": "missing-motif", "price": 599},
         {"id": "cherry-blossom-proposal", "price": 1499},
         {"id": "heartfelt-remembrance", "price": 1499},
-        {"id": "happy-new-year", "price": 1499}
+        {"id": "happy-new-year", "price": 1499},
+        {"id": "royal-wedding-invite", "price": 399}
     ]
 
     for t in templates:

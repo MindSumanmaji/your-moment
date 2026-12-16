@@ -8,6 +8,7 @@ export const templateYoutubeUrls = {
     'missing-motif': 'https://www.youtube.com/embed/-wBEIoeJAM4?si=bKXhIIDN7F0e1tLL',
     'heartfelt-remembrance': 'https://www.youtube.com/embed/gm-3UlrpDJA?si=V8lwDO-l4DTYz-EC',
     'happy-new-year': '',
+    'royal-wedding-invite': '',
 };
 
 export const templates = [
@@ -811,6 +812,179 @@ export const templates = [
             ],
             letterBody: 'Thank you for being my greatest blessing in {oldYear}. Through every storm and every smile, you were my home.\n\nAs {newYear} begins, I wish you endless joy, warm mornings, and every dream you deserve. 🌻\n\nHappy New Year — here\'s to us, always.\n\nWith all my love,',
             promiseLine: 'I promise to be the anchor when the waves are high and the lighthouse when the night is dark. Together, we are unstoppable.'
+        }
+    },
+    {
+        id: 'royal-wedding-invite',
+        title: "Royal Wedding Invite",
+        category: "others",
+        img: "/assets/templates-thumbnails/royal-wedding-invite.jpg",
+        desc: "An interactive 5-stage royal wedding invitation with a wax-seal reveal, couple story deck, ceremony cards, blessing letter, live countdown, and map link.",
+        url: "/templates/others/royal-wedding-invite/index.html",
+        features: [
+            { emoji: "💌", text: "Interactive crimson wax-seal unsealing" },
+            { emoji: "🪔", text: "Tap-to-reveal ceremonies & couple story deck" },
+            { emoji: "⏳", text: "Live wedding countdown & Google Maps venue link" }
+        ],
+        steps: [
+            { title: "General Settings", fields: ['font_set'] },
+            { title: "Couple & Date", fields: ['couple_details'] },
+            { title: "Our Story", fields: ['wedding_story_cards'] },
+            { title: "Ceremonies", fields: ['wedding_ceremonies'] },
+            { title: "Invitation & Venue", fields: ['letter_header', 'letter_body', 'venue_details'] }
+        ],
+        schema: [
+            {
+                id: 'font_set',
+                type: 'select',
+                label: 'Font Theme',
+                options: [
+                    { label: 'Royal Classic (Cormorant & Great Vibes)', value: 'set1' },
+                    { label: 'Modern Velvet (Playfair & Alex Brush)', value: 'set2' },
+                    { label: 'Heritage Palace (Cinzel & Dancing Script)', value: 'set3' },
+                    { label: 'Minimalist Signature (Lora & Pinyon Script)', value: 'set4' }
+                ],
+                stateKey: 'selectedFontSet'
+            },
+            {
+                id: 'couple_details',
+                type: 'text-group',
+                label: 'Couple & Wedding Date',
+                stateKey: 'couple_details',
+                fields: [
+                    {
+                        id: 'bride_name',
+                        label: 'Bride Name',
+                        placeholder: 'e.g. Ananya',
+                        stateKey: 'brideName',
+                        maxLength: 24
+                    },
+                    {
+                        id: 'groom_name',
+                        label: 'Groom Name',
+                        placeholder: 'e.g. Aarav',
+                        stateKey: 'groomName',
+                        maxLength: 24
+                    },
+                    {
+                        id: 'wedding_date_label',
+                        label: 'Display Date',
+                        placeholder: 'e.g. December 20, 2026',
+                        stateKey: 'weddingDateLabel',
+                        maxLength: 32
+                    },
+                    {
+                        id: 'wedding_countdown',
+                        label: 'Countdown Date & Time',
+                        placeholder: 'e.g. 2026-12-20T19:00:00',
+                        stateKey: 'weddingCountdown',
+                        maxLength: 32
+                    }
+                ]
+            },
+            {
+                id: 'wedding_story_cards',
+                type: 'grouped-array',
+                label: 'Our Story Cards',
+                description: 'Add 3 memorable photos and milestones of your journey.',
+                count: 3,
+                fields: [
+                    { type: 'image', label: 'Photo', stateKey: 'storyImages' },
+                    { type: 'text', label: 'Milestone Title', stateKey: 'storyTitles', placeholder: 'e.g. First Glance', maxLength: 32 },
+                    { type: 'textarea', label: 'Short Caption', stateKey: 'storyCaptions', placeholder: 'Share a short memory...', maxLength: 140 }
+                ]
+            },
+            {
+                id: 'wedding_ceremonies',
+                type: 'grouped-array',
+                label: 'Wedding Ceremonies',
+                description: 'Customize 3 interactive ceremony cards guests tap to reveal.',
+                count: 3,
+                fields: [
+                    { type: 'text', label: 'Ceremony Name', stateKey: 'ceremonyNames', placeholder: 'e.g. Haldi & Mehendi', maxLength: 35 },
+                    { type: 'text', label: 'Date & Time', stateKey: 'ceremonyTimes', placeholder: 'e.g. Dec 19, 2026 • 11:00 AM', maxLength: 40 },
+                    { type: 'text', label: 'Venue', stateKey: 'ceremonyVenues', placeholder: 'e.g. Courtyard Lawn, Udaipur', maxLength: 55 }
+                ]
+            },
+            {
+                id: 'letter_header',
+                type: 'text',
+                label: 'Invitation Heading',
+                placeholder: 'e.g. With the blessings of our families,',
+                stateKey: 'letterHeader',
+                maxLength: 50
+            },
+            {
+                id: 'letter_body',
+                type: 'textarea',
+                label: 'Invitation Message',
+                placeholder: 'Write your heartfelt wedding invitation note...',
+                stateKey: 'letterBody',
+                maxLength: 320
+            },
+            {
+                id: 'venue_details',
+                type: 'text-group',
+                label: 'Main Venue & Map Link',
+                stateKey: 'venue_details',
+                fields: [
+                    {
+                        id: 'main_venue',
+                        label: 'Main Wedding Venue',
+                        placeholder: 'e.g. The Taj Lake Palace, Udaipur, Rajasthan',
+                        stateKey: 'mainVenue',
+                        maxLength: 90
+                    },
+                    {
+                        id: 'map_url',
+                        label: 'Google Maps Link (Optional)',
+                        placeholder: 'https://maps.google.com/?q=...',
+                        stateKey: 'mapUrl',
+                        maxLength: 200
+                    }
+                ]
+            }
+        ],
+        defaults: {
+            selectedFontSet: 'set1',
+            brideName: 'Ananya',
+            groomName: 'Aarav',
+            weddingDateLabel: 'December 20, 2026',
+            weddingCountdown: '2026-12-20T19:00:00',
+            storyImages: [
+                '/templates/others/royal-wedding-invite/story1.jpg',
+                '/templates/others/royal-wedding-invite/story2.jpg',
+                '/templates/others/royal-wedding-invite/story3.jpg'
+            ],
+            storyTitles: [
+                'First Glance',
+                'She Said Yes',
+                'Forever Begins'
+            ],
+            storyCaptions: [
+                'A chance coffee conversation that turned into endless late-night talks.',
+                'Under a sky full of fairy lights, we promised a lifetime together.',
+                'Now we cannot wait to celebrate our wedding day with you by our side.'
+            ],
+            ceremonyNames: [
+                'Haldi & Mehendi',
+                'Sangeet Celebration',
+                'The Royal Wedding'
+            ],
+            ceremonyTimes: [
+                'Dec 19, 2026 • 11:00 AM',
+                'Dec 19, 2026 • 7:30 PM',
+                'Dec 20, 2026 • 7:00 PM'
+            ],
+            ceremonyVenues: [
+                'Courtyard Lawn, Udaipur',
+                'Crystal Ballroom, Udaipur',
+                'Grand Mandap, Lake Palace'
+            ],
+            letterHeader: 'With the blessings of our families,',
+            letterBody: 'Together with our parents, we joyfully invite you to celebrate the beginning of our forever.\n\nYour presence, laughter, and heartfelt blessings will make our wedding celebration truly unforgettable.',
+            mainVenue: 'The Taj Lake Palace, Udaipur, Rajasthan',
+            mapUrl: 'https://maps.google.com/?q=Taj+Lake+Palace+Udaipur'
         }
     }
 ];

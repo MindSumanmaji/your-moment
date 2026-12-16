@@ -263,7 +263,7 @@ export default function LivePreviewer({ template, customization, refreshKey, int
     // Build the correct iframe src
     const getIframeSrc = () => {
         if (!template) return ''
-        if (template.id === 'heartfelt-remembrance' || template.id === 'birthday-mosaic' || template.id === 'pearl-glow-birthday' || template.id === 'imperial-friendship' || template.id === 'chic-compliment' || template.id === 'missing-motif' || template.id === 'charming-proposal' || template.id === 'cherry-blossom-proposal' || template.id === 'happy-new-year') {
+        if (template.id === 'heartfelt-remembrance' || template.id === 'birthday-mosaic' || template.id === 'pearl-glow-birthday' || template.id === 'imperial-friendship' || template.id === 'chic-compliment' || template.id === 'missing-motif' || template.id === 'charming-proposal' || template.id === 'cherry-blossom-proposal' || template.id === 'happy-new-year' || template.id === 'royal-wedding-invite') {
             return template.url // These templates use postMessage, hash is unnecessary and might cause flicker
         }
         return `${template.url}#${activeField?.stateKey || ''}`
@@ -275,7 +275,7 @@ export default function LivePreviewer({ template, customization, refreshKey, int
     // step.fields (which stores ids like 'looks_photos'), so those events do NOT
     // change this key and therefore do NOT cause an unnecessary reload.
     const activeStepKey = (() => {
-        if (template?.id === 'heartfelt-remembrance' || template?.id === 'birthday-mosaic' || template?.id === 'pearl-glow-birthday' || template?.id === 'imperial-friendship' || template?.id === 'chic-compliment' || template?.id === 'missing-motif' || template?.id === 'charming-proposal' || template?.id === 'cherry-blossom-proposal' || template?.id === 'happy-new-year') return '' // Prevent forced iframe reload, let them handle scene transitions via postMessage
+        if (template?.id === 'heartfelt-remembrance' || template?.id === 'birthday-mosaic' || template?.id === 'pearl-glow-birthday' || template?.id === 'imperial-friendship' || template?.id === 'chic-compliment' || template?.id === 'missing-motif' || template?.id === 'charming-proposal' || template?.id === 'cherry-blossom-proposal' || template?.id === 'happy-new-year' || template?.id === 'royal-wedding-invite') return '' // Prevent forced iframe reload, let them handle scene transitions via postMessage
         if (!activeField?.stateKey || activeField?.isFocus) return ''
         if (!template?.steps) return ''
         const inSteps = template.steps.some(s => s.fields?.includes(activeField.stateKey))

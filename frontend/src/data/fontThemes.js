@@ -49,6 +49,12 @@ export const getFontThemeVariables = (templateId, fontSetId) => {
             set1: { heading: "'Cormorant Garamond', serif", body: "'Outfit', sans-serif" },
             set2: { heading: "'Playfair Display', serif", body: "'Inter', sans-serif" },
             set3: { heading: "'Shantell Sans', sans-serif", body: "'Comfortaa', sans-serif" }
+        },
+        'royal-wedding-invite': {
+            set1: { heading: "'Cormorant Garamond', serif", body: "'Plus Jakarta Sans', sans-serif" },
+            set2: { heading: "'Playfair Display', serif", body: "'Montserrat', sans-serif" },
+            set3: { heading: "'Cinzel Decorative', serif", body: "'Poppins', sans-serif" },
+            set4: { heading: "'Lora', serif", body: "'Inter', sans-serif" }
         }
     };
 

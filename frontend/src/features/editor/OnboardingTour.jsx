@@ -882,6 +882,71 @@ const TOUR_STEPS_CONFIG = {
       text: 'Generate the live surprise page link to send to your future partner.',
       placement: 'top'
     }
+  ],
+  'royal-wedding-invite': [
+    {
+      formStep: 1,
+      selector: '[data-tour="moment-name"]',
+      title: 'Moment Name',
+      text: 'Give your royal wedding invitation a memorable title.',
+      placement: 'bottom'
+    },
+    {
+      formStep: 1,
+      selector: '[data-tour="font-theme"]',
+      title: 'Typography Theme',
+      text: 'Pick a classic or modern royal wedding font pairing.',
+      stateKey: 'selectedFontSet',
+      placement: 'bottom'
+    },
+    {
+      formStep: 1,
+      selector: '[data-tour="next-step"]',
+      title: 'Next Step',
+      text: 'Proceed to enter the bride, groom, and wedding date.',
+      placement: 'top'
+    },
+    {
+      formStep: 2,
+      selector: '[data-tour="field-brideName"] input',
+      title: 'Couple & Date',
+      text: 'Add the bride & groom names along with the wedding date and countdown time.',
+      stateKey: 'brideName',
+      placement: 'bottom'
+    },
+    {
+      formStep: 3,
+      selector: '[data-tour="field-storyImages"]',
+      title: 'Our Story Deck',
+      text: 'Upload 3 pre-wedding or engagement photos with short milestones.',
+      stateKey: 'storyImages',
+      index: 0,
+      placement: 'bottom'
+    },
+    {
+      formStep: 4,
+      selector: '[data-tour="field-ceremonyNames"]',
+      title: 'Ceremony Cards',
+      text: 'Customize the 3 interactive ceremony cards guests tap to reveal.',
+      stateKey: 'ceremonyNames',
+      index: 0,
+      placement: 'bottom'
+    },
+    {
+      formStep: 5,
+      selector: '[data-tour="field-letterBody"] textarea',
+      title: 'Blessing & Venue',
+      text: 'Write your family invitation note, main venue, and optional Google Maps link.',
+      stateKey: 'letterBody',
+      placement: 'bottom'
+    },
+    {
+      formStep: 5,
+      selector: '[data-tour="share-btn"]',
+      title: 'Share Invitation',
+      text: 'Create and share your interactive wedding invitation link!',
+      placement: 'top'
+    }
   ]
 }
 
@@ -896,7 +961,7 @@ export default function OnboardingTour({
   scrollRef,
   onActiveFieldChange
 }) {
-  const hasTour = templateId === 'birthday-mosaic' || templateId === 'heartfelt-remembrance' || templateId === 'pearl-glow-birthday' || templateId === 'chic-compliment' || templateId === 'happy-new-year' || templateId === 'imperial-friendship' || templateId === 'missing-motif' || templateId === 'charming-proposal' || templateId === 'cherry-blossom-proposal'
+  const hasTour = templateId === 'birthday-mosaic' || templateId === 'heartfelt-remembrance' || templateId === 'pearl-glow-birthday' || templateId === 'chic-compliment' || templateId === 'happy-new-year' || templateId === 'imperial-friendship' || templateId === 'missing-motif' || templateId === 'charming-proposal' || templateId === 'cherry-blossom-proposal' || templateId === 'royal-wedding-invite'
   const [tourActive, setTourActive] = useState(hasTour)
   const [tourStepIndex, setTourStepIndex] = useState(0)
   const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0, width: 0, placement: 'bottom', positionType: 'absolute' })

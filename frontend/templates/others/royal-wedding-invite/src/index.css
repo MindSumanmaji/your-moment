@@ -1,0 +1,79 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --gold-light: #f6e2a5;
+  --gold: #d4af37;
+  --gold-deep: #9c7424;
+  --burgundy-dark: #16060b;
+  --burgundy-mid: #2a0a14;
+  --ivory: #fbf4e6;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--burgundy-dark);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.royal-scroll-safe {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.royal-scroll-safe::-webkit-scrollbar {
+  display: none;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fff4d2 0%, #e7c66c 45%, #b58529 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border-card {
+  background: linear-gradient(165deg, rgba(46, 12, 22, 0.88) 0%, rgba(20, 5, 10, 0.94) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 0 36px rgba(212, 175, 55, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.parchment-card {
+  background: linear-gradient(160deg, rgba(252, 245, 232, 0.96) 0%, rgba(242, 228, 204, 0.96) 100%);
+  color: #3a1720;
+  border: 1.5px solid rgba(181, 133, 41, 0.55);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.55),
+    inset 0 0 40px rgba(181, 133, 41, 0.14);
+}
+
+@keyframes slowSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.mandala-spin {
+  animation: slowSpin 95s linear infinite;
+}
+
+@keyframes shimmerPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4), 0 12px 28px rgba(0,0,0,0.5); }
+  50% { box-shadow: 0 0 28px 6px rgba(212, 175, 55, 0.28), 0 12px 32px rgba(0,0,0,0.6); }
+}
+
+.seal-glow {
+  animation: shimmerPulse 2.8s ease-in-out infinite;
+}
