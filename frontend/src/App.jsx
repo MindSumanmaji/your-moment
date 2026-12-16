@@ -77,7 +77,7 @@ gsap.registerPlugin(ScrollTrigger, Observer)
 function AppContent() {
   const lenisRef = useRef(null)
   const [currentView, , , , , , transitionRef] = useContext(ViewContext)
-  const { currentUser } = useAuth()
+  const { currentUser, openAuthModal } = useAuth()
   const { streakInfo, loading: walletLoading } = useWallet()
   const [showStreakModal, setShowStreakModal] = useState(false)
   const [modalDismissedThisSession, setModalDismissedThisSession] = useState(false)
@@ -187,7 +187,7 @@ function AppContent() {
 
     // Step 2: After capture, check if we should auto-open AuthModal for referral visitors
     const hasPendingRef = localStorage.getItem('pending_referral');
-  }, [currentUser]);
+  }, [currentUser, openAuthModal]);
 
   useEffect(() => {
 

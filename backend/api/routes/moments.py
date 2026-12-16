@@ -12,8 +12,15 @@ _cache = {
     "app_config_time": 0,
     "templates_info": None,
     "templates_info_time": 0,
-    "CACHE_TTL": 3600 # 1 hour
+    "CACHE_TTL": 60 # 1 minute
 }
+
+def invalidate_cache():
+    """Clear in-memory config and template price caches after admin updates."""
+    _cache["app_config"] = None
+    _cache["app_config_time"] = 0
+    _cache["templates_info"] = None
+    _cache["templates_info_time"] = 0
 
 def get_app_config(db):
     now = time()
@@ -209,47 +216,48 @@ async def update_moment(moment_id: str, payload: MomentPayload, user: dict = Dep
 async def get_public_moment(moment_id: str, visitorId: str | None = None):
     """Public endpoint to fetch a moment for the shared recipient link. No auth required."""
     doc_ref = db.collection("moments").document(moment_id)
-    doc = doc_ref.get()
-    
-    if not doc.exists:
-        raise HTTPException(status_code=404, detail="Moment not found")
-        
-    data = doc.to_dict()
-    
-    # Validation Logic
-    base_time_str = data.get("updatedAt") or data.get("savedAt")
-    if base_time_str:
-        try:
-            base_time = datetime.fromisoformat(base_time_str)
-            # Set validity to 2 days (172800 seconds)
-            if (datetime.now(timezone.utc) - base_time).total_seconds() >= 172800:
-                raise HTTPException(status_code=410, detail="This moment link has expired due to time limit.")
-        except ValueError:
-            pass # Handle legacy or malformed dates gracefully
-            
-    if data.get("status") != "shared":
-        raise HTTPException(status_code=403, detail="This moment is not shared yet.")
 
-    viewer_sessions = data.get("viewerSessions", [])
-    if visitorId:
-        if visitorId not in viewer_sessions:
-            if len(viewer_sessions) >= 4:
-                raise HTTPException(status_code=403, detail="This moment link has reached its maximum viewer limit.")
-            else:
-                # Add new visitor ID
+    @firestore.transactional
+    def fetch_and_track_public_moment(transaction, doc_ref, visitorId):
+        doc = doc_ref.get(transaction=transaction)
+        if not doc.exists:
+            raise HTTPException(status_code=404, detail="Moment not found")
+
+        data = doc.to_dict()
+
+        # Validation Logic
+        base_time_str = data.get("updatedAt") or data.get("savedAt")
+        if base_time_str:
+            try:
+                base_time = datetime.fromisoformat(base_time_str)
+                # Set validity to 2 days (172800 seconds)
+                if (datetime.now(timezone.utc) - base_time).total_seconds() >= 172800:
+                    raise HTTPException(status_code=410, detail="This moment link has expired due to time limit.")
+            except ValueError:
+                pass # Handle legacy or malformed dates gracefully
+
+        if data.get("status") != "shared":
+            raise HTTPException(status_code=403, detail="This moment is not shared yet.")
+
+        viewer_sessions = list(data.get("viewerSessions", []))
+        if visitorId:
+            if visitorId not in viewer_sessions:
+                if len(viewer_sessions) >= 4:
+                    raise HTTPException(status_code=403, detail="This moment link has reached its maximum viewer limit.")
                 viewer_sessions.append(visitorId)
-                doc_ref.update({"viewerSessions": viewer_sessions})
-    elif len(viewer_sessions) >= 4:
-        raise HTTPException(status_code=403, detail="This moment link has reached its maximum viewer limit.")
+                transaction.update(doc_ref, {"viewerSessions": viewer_sessions})
+        elif len(viewer_sessions) >= 4:
+            raise HTTPException(status_code=403, detail="This moment link has reached its maximum viewer limit.")
 
-    # Only return necessary public data
-    return {
-        "id": doc.id,
-        "templateId": data.get("templateId"),
-        "customization": data.get("customization"),
-        "introId": data.get("introId"),
-        "senderName": data.get("senderName")
-    }
+        return {
+            "id": doc.id,
+            "templateId": data.get("templateId"),
+            "customization": data.get("customization"),
+            "introId": data.get("introId"),
+            "senderName": data.get("senderName")
+        }
+
+    return fetch_and_track_public_moment(db.transaction(), doc_ref, visitorId)
 
 @router.post("/{moment_id}/reactivate", status_code=200)
 async def reactivate_moment(moment_id: str, user: dict = Depends(get_current_user)):

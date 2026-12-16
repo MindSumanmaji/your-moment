@@ -15,7 +15,7 @@ class SeedAdminPayload(BaseModel):
     password: str
 
 @router.post("/seed")
-async def seed_admin_endpoint(payload: SeedAdminPayload):
+async def seed_admin_endpoint(payload: SeedAdminPayload, admin: dict = Depends(get_current_admin)):
     """
     Seed the admin user into Firebase Auth and Firestore.
     """
@@ -289,6 +289,8 @@ class SettingsPayload(BaseModel):
 async def update_settings(payload: SettingsPayload, admin: dict = Depends(get_current_admin)):
     try:
         db.collection("app_config").document("wishbit_settings").set(payload.settings, merge=True)
+        from api.routes.moments import invalidate_cache
+        invalidate_cache()
         return {"status": "success", "message": "Settings updated"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -319,6 +321,8 @@ async def update_templates(payload: TemplatesPayload, admin: dict = Depends(get_
             t_ref = db.collection("templates_info").document(t.id)
             batch.set(t_ref, {"price": t.price}, merge=True)
         batch.commit()
+        from api.routes.moments import invalidate_cache
+        invalidate_cache()
         return {"status": "success", "message": "Templates updated"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

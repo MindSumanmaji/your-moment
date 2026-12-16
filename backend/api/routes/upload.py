@@ -16,6 +16,27 @@ cloudinary.config(
 )
 
 
+_ALLOWED_FOLDER_PREFIX = "moment-crafter/"
+
+
+def _sanitize_user_folder(folder: str, uid: str) -> str:
+    """Restrict uploads to a moment-crafter subfolder scoped by user UID."""
+    clean = (folder or "").strip().strip("/")
+    if not clean.startswith("moment-crafter") or ".." in clean:
+        raise HTTPException(status_code=400, detail="Invalid upload folder.")
+    # Prevent duplicate trailing uid if already appended
+    if clean.endswith(f"/{uid}"):
+        return clean
+    return f"{clean}/{uid}"
+
+
+def _extract_public_id(url: str) -> str | None:
+    if not url or "res.cloudinary.com" not in url or "moment-crafter" not in url:
+        return None
+    match = re.search(r'/upload/(?:v\d+/)?(moment-crafter/[^.]+)', url)
+    return match.group(1) if match else None
+
+
 @router.post("/image")
 async def upload_image(
     file: UploadFile = File(...),
@@ -23,8 +44,11 @@ async def upload_image(
     user: dict = Depends(get_current_user)
 ):
     """
-    Accepts an image file, uploads it to a specific folder in Cloudinary.
+    Accepts an image file, uploads it to a user-scoped folder in Cloudinary.
     """
+    uid = user["uid"]
+    target_folder = _sanitize_user_folder(folder, uid)
+
     # Basic content-type validation
     if not file.content_type or not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="Only image files are accepted.")
@@ -37,7 +61,7 @@ async def upload_image(
     try:
         result = cloudinary.uploader.upload(
             contents,
-            folder=folder,
+            folder=target_folder,
             resource_type="image",
             overwrite=False,
             unique_filename=True,
@@ -55,8 +79,12 @@ async def delete_image(
 ):
     """
     Deletes an image from Cloudinary using its URL.
-    Only allows deletion if the URL belongs to our Cloudinary folder.
+    Only allows deletion if the URL belongs to the authenticated user's folder.
     """
+    uid = user["uid"]
+    public_id = _extract_public_id(url)
+    if not public_id or f"/{uid}/" not in public_id:
+        raise HTTPException(status_code=403, detail="Not authorised to delete this image.")
     delete_cloudinary_image(url)
     return {"status": "success", "message": "Image deleted if it existed"}
 
@@ -65,12 +93,8 @@ def delete_cloudinary_image(url: str):
     """
     Extracts the public_id from a Cloudinary URL and deletes it from Cloudinary.
     """
-    if not url or "res.cloudinary.com" not in url or "moment-crafter" not in url:
-        return
-        
-    match = re.search(r'/upload/(?:v\d+/)?(moment-crafter/[^.]+)', url)
-    if match:
-        public_id = match.group(1)
+    public_id = _extract_public_id(url)
+    if public_id:
         try:
             cloudinary.uploader.destroy(public_id)
             print(f"Deleted from Cloudinary: {public_id}")

@@ -80,12 +80,18 @@ async def initialize_user(payload: InitPayload, user: dict = Depends(get_current
 
     @firestore.transactional
     def process_initialization(transaction, user_ref, payload, uid, email, display_name, photo_url, welcome_bonus, ref_signup_bonus, referral_reward):
+        # 0. Check inside transaction to prevent duplicate initialization under concurrency
+        existing_doc = user_ref.get(transaction=transaction)
+        if existing_doc.exists and existing_doc.to_dict().get("initialized", False):
+            return {"status": "already_initialized"}
+
         # 1. Default setup (Normal signup)
         actual_signup_bonus = welcome_bonus
         referred_by = None
         is_referred = False
+        pending_referral_write = None
         
-        # 2. Handle Referral
+        # 2. Handle Referral (perform all reads before any writes)
         if payload.referralCode:
             clean_code = payload.referralCode.strip().upper()
             print(f"Processing Referral Code: {clean_code} for user {uid}")
@@ -107,15 +113,19 @@ async def initialize_user(payload: InitPayload, user: dict = Depends(get_current
                         actual_signup_bonus = welcome_bonus + ref_signup_bonus
                         referred_by = referrer_uid
                         
-                        # Add to referrer's referrals sub-collection as PENDING
+                        # Defer write until all reads are finished
                         referral_entry_ref = referrer_ref.collection("referrals").document(uid)
-                        transaction.set(referral_entry_ref, {
+                        pending_referral_write = (referral_entry_ref, {
                             "uid": uid,
                             "displayName": display_name or "New Friend",
                             "status": "pending",
                             "wishbits": referral_reward,
                             "timestamp": firestore.SERVER_TIMESTAMP
                         })
+
+        if pending_referral_write:
+            ref_entry_ref, ref_entry_data = pending_referral_write
+            transaction.set(ref_entry_ref, ref_entry_data)
 
         # 3. Create new user data (Initial Balance is 0, rewards must be claimed)
         new_user_data = {
@@ -151,6 +161,8 @@ async def initialize_user(payload: InitPayload, user: dict = Depends(get_current
     try:
         # 1. Process main initialization (Signup bonus, referral link)
         data = process_initialization(db.transaction(), user_ref, payload, uid, email, display_name, photo_url, welcome_bonus, ref_signup_bonus, referral_reward)
+        if data.get("status") == "already_initialized":
+            return {"status": "already_initialized"}
         
         # 2. Generate/Get unique referral code for the new user
         my_code = get_or_create_referral_code(db.transaction(), uid)
@@ -929,6 +941,11 @@ async def delete_user_account(user: dict = Depends(get_current_user)):
         subcoll_query = user_ref.collection(subcoll_name).stream()
         for subdoc in subcoll_query:
             subdoc.reference.delete()
+
+    # 3.5 Delete user's referral_codes mapping if present
+    referral_code = user_data.get("referralCode")
+    if referral_code:
+        db.collection("referral_codes").document(referral_code).delete()
 
     # 4. Delete user document
     user_ref.delete()
