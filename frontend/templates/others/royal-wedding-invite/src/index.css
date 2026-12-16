@@ -5,75 +5,372 @@
 }
 
 :root {
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-script: 'Great Vibes', cursive;
-  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --gold-light: #f6e2a5;
-  --gold: #d4af37;
-  --gold-deep: #9c7424;
-  --burgundy-dark: #16060b;
-  --burgundy-mid: #2a0a14;
-  --ivory: #fbf4e6;
+  --km-parchment: #fbeeb8;
+  --km-parchment-ground: #fbebb3;
+  --km-parchment-deep: #f3e19c;
+  --km-stone-base: #e9bc8a;
+  --km-maroon: #9a1b41;
+  --km-maroon-deep: #711433;
+  --km-green: #3f4a26;
+  --km-gold: #c9932f;
+  --km-ink: #2b1608;
+  --km-carved-ink: #743104;
+  --km-shadow-soft: 0 14px 30px rgba(43, 22, 8, 0.16);
+  --km-shadow-strong: 0 24px 48px rgba(43, 22, 8, 0.28);
+  --km-font-heading: 'Marcellus', serif;
+  --km-font-script: 'Great Vibes', cursive;
+  --km-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --km-font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 html, body, #root {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: var(--burgundy-dark);
-  color: var(--ivory);
-  font-family: var(--font-ui);
+  background: var(--km-parchment-ground);
+  color: var(--km-ink);
+  font-family: var(--km-font-serif);
   -webkit-font-smoothing: antialiased;
   user-select: none;
 }
 
-.royal-scroll-safe {
+.km-scroll-safe {
   overflow-y: auto;
   scrollbar-width: none;
 }
-.royal-scroll-safe::-webkit-scrollbar {
+.km-scroll-safe::-webkit-scrollbar {
   display: none;
 }
 
-.gold-gradient-text {
-  background: linear-gradient(135deg, #fff4d2 0%, #e7c66c 45%, #b58529 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ---------- Entry Cover (Stage 1) ---------- */
+.km-entry {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fdefc8;
+  cursor: pointer;
 }
 
-.gold-border-card {
-  background: linear-gradient(165deg, rgba(46, 12, 22, 0.88) 0%, rgba(20, 5, 10, 0.94) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.34);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.65),
-    inset 0 0 36px rgba(212, 175, 55, 0.08);
-  backdrop-filter: blur(12px);
+.km-entry__card {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100vw, 50dvh);
+  aspect-ratio: 1 / 2;
+  container-type: size;
+  container-name: kmcard;
 }
 
-.parchment-card {
-  background: linear-gradient(160deg, rgba(252, 245, 232, 0.96) 0%, rgba(242, 228, 204, 0.96) 100%);
-  color: #3a1720;
-  border: 1.5px solid rgba(181, 133, 41, 0.55);
-  box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.55),
-    inset 0 0 40px rgba(181, 133, 41, 0.14);
+@media (min-aspect-ratio: 5 / 6) {
+  .km-entry__card {
+    bottom: auto;
+    top: 0;
+    transform: translate(-50%, calc(60dvh - 54%));
+  }
 }
 
-@keyframes slowSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+.km-entry__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
 }
 
-.mandala-spin {
-  animation: slowSpin 95s linear infinite;
+.km-entry__mandala {
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(86%, 420px);
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
 }
 
-@keyframes shimmerPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4), 0 12px 28px rgba(0,0,0,0.5); }
-  50% { box-shadow: 0 0 28px 6px rgba(212, 175, 55, 0.28), 0 12px 32px rgba(0,0,0,0.6); }
+.km-entry__content {
+  position: absolute;
+  top: max(14%, calc(100% - 100dvh + 16px));
+  bottom: 47.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: min(76%, 460px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.8cqh, 22px);
+  text-align: center;
 }
 
-.seal-glow {
-  animation: shimmerPulse 2.8s ease-in-out infinite;
+@media (min-aspect-ratio: 5 / 6) {
+  .km-entry__content {
+    top: max(14%, calc(54% - 60dvh + 14px));
+  }
+}
+
+.km-entry__label {
+  font-family: var(--km-font-heading);
+  text-transform: uppercase;
+  font-size: clamp(9px, 2.7cqw, 12px);
+  letter-spacing: 0.32em;
+  color: var(--km-maroon);
+  opacity: 0.88;
+}
+
+.km-entry__names {
+  font-family: var(--km-font-script);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(28px, 10cqw, 50px);
+  line-height: 1.02;
+  color: var(--km-maroon-deep);
+}
+
+.km-entry__names--long {
+  font-size: clamp(23px, 8cqw, 40px);
+}
+
+.km-entry__amp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  width: 100%;
+  margin: 0.12em 0 0.04em;
+  font-family: var(--km-font-serif);
+  font-size: 0.38em;
+  color: var(--km-gold);
+}
+
+.km-entry__amp::before,
+.km-entry__amp::after {
+  content: "";
+  height: 1px;
+  width: 1.9em;
+  background: linear-gradient(90deg, rgba(201, 147, 47, 0), rgba(201, 147, 47, 0.85));
+}
+
+.km-entry__amp::after {
+  transform: scaleX(-1);
+}
+
+.km-entry__date {
+  font-family: var(--km-font-heading);
+  text-transform: uppercase;
+  font-size: clamp(10px, 3cqw, 14px);
+  letter-spacing: 0.2em;
+  color: var(--km-ink);
+  opacity: 0.84;
+}
+
+.km-entry__city {
+  font-family: var(--km-font-heading);
+  font-size: clamp(8.5px, 2.4cqw, 11.5px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--km-green);
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.km-pill-cta {
+  padding: 0;
+  border: 0;
+  background: var(--km-maroon-deep);
+  cursor: pointer;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(43, 22, 8, 0.26);
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.km-pill-cta:hover {
+  background: var(--km-maroon);
+  transform: translateY(-1px);
+}
+
+.km-pill-cta__inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 3px;
+  padding: 0.78rem 1.75rem;
+  font-family: var(--km-font-heading);
+  text-transform: uppercase;
+  font-size: clamp(9.5px, 2.7cqw, 12px);
+  letter-spacing: 0.22em;
+  color: #fbeeb8;
+  box-shadow: inset 0 0 0 1px rgba(201, 147, 47, 0.85);
+  border-radius: 999px;
+}
+
+/* ---------- Gaja-Thara Carved Temple Border ---------- */
+.km-stage-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--km-parchment-ground);
+  --km-frame-w: clamp(12px, 3.6vw, 24px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.km-kolam-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/templates/others/royal-wedding-invite/kolam-tile.png');
+  background-repeat: repeat;
+  background-size: clamp(90px, 22vw, 120px);
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.km-silk-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/templates/others/royal-wedding-invite/pattu-silk-tile.png');
+  background-repeat: repeat;
+  background-size: 160px;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.km-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.km-frame-corner {
+  position: absolute;
+  width: var(--km-frame-w);
+  height: var(--km-frame-w);
+  background-size: 100% 100%;
+}
+.km-frame-corner--tl { top: 0; left: 0; background-image: url('/templates/others/royal-wedding-invite/border/corner-tl.png'); }
+.km-frame-corner--tr { top: 0; right: 0; background-image: url('/templates/others/royal-wedding-invite/border/corner-tr.png'); }
+.km-frame-corner--bl { bottom: 0; left: 0; background-image: url('/templates/others/royal-wedding-invite/border/corner-bl.png'); }
+.km-frame-corner--br { bottom: 0; right: 0; background-image: url('/templates/others/royal-wedding-invite/border/corner-br.png'); }
+
+.km-frame-rail {
+  position: absolute;
+}
+.km-frame-rail--top {
+  top: 0; left: var(--km-frame-w); right: var(--km-frame-w); height: var(--km-frame-w);
+  background-image: url('/templates/others/royal-wedding-invite/border/rail-top.png');
+  background-repeat: round no-repeat;
+  background-size: auto 100%;
+}
+.km-frame-rail--bottom {
+  bottom: 0; left: var(--km-frame-w); right: var(--km-frame-w); height: var(--km-frame-w);
+  background-image: url('/templates/others/royal-wedding-invite/border/rail-bottom.png');
+  background-repeat: round no-repeat;
+  background-size: auto 100%;
+}
+.km-frame-rail--left {
+  left: 0; top: var(--km-frame-w); bottom: var(--km-frame-w); width: var(--km-frame-w);
+  background-image: url('/templates/others/royal-wedding-invite/border/rail-left.png');
+  background-repeat: no-repeat round;
+  background-size: 100% auto;
+}
+.km-frame-rail--right {
+  right: 0; top: var(--km-frame-w); bottom: var(--km-frame-w); width: var(--km-frame-w);
+  background-image: url('/templates/others/royal-wedding-invite/border/rail-right.png');
+  background-repeat: no-repeat round;
+  background-size: 100% auto;
+}
+
+/* ---------- Peacock-Arch Couple Portrait ---------- */
+.km-couple__card {
+  position: relative;
+  width: clamp(165px, 44vw, 230px);
+  aspect-ratio: 1226 / 1751;
+  flex-shrink: 0;
+}
+
+.km-couple__halo {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 42% at 50% 52%, rgba(255, 210, 120, 0.85) 0%, rgba(238, 178, 88, 0.35) 45%, transparent 72%);
+  filter: blur(6px);
+}
+
+.km-couple__photo-window {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask-image: url('/templates/others/royal-wedding-invite/arch-photo-mask.png');
+  mask-image: url('/templates/others/royal-wedding-invite/arch-photo-mask.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.km-couple__card--mirror .km-couple__photo-window {
+  -webkit-mask-image: url('/templates/others/royal-wedding-invite/arch-photo-mask-mirrored.png');
+  mask-image: url('/templates/others/royal-wedding-invite/arch-photo-mask-mirrored.png');
+}
+
+.km-couple__ornament {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.km-couple__card--mirror .km-couple__ornament {
+  transform: scaleX(-1);
+}
+
+.km-couple__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* ---------- Floating Temple Bell ---------- */
+.km-bell {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 50;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.km-bell__disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fbebb3;
+  box-shadow: 0 0 0 1px rgba(201, 147, 47, 0.4), var(--km-shadow-soft);
+  transition: box-shadow 220ms ease, transform 200ms ease;
+}
+
+.km-bell--playing .km-bell__disc {
+  box-shadow: 0 0 0 1px rgba(201, 147, 47, 0.65), 0 0 0 5px rgba(201, 147, 47, 0.16), var(--km-shadow-soft);
 }

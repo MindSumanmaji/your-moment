@@ -1,51 +1,56 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import RoyalBackdrop from './components/RoyalBackdrop';
-import S1_WaxSeal from './components/S1_WaxSeal';
-import S2_StoryDeck from './components/S2_StoryDeck';
-import S3_Ceremonies from './components/S3_Ceremonies';
-import S4_InvitationLetter from './components/S4_InvitationLetter';
-import S5_GrandFinale from './components/S5_GrandFinale';
+import FloatingBell from './components/FloatingBell';
+import S1_EntryCover from './components/S1_EntryCover';
+import S2_HeroMandapam from './components/S2_HeroMandapam';
+import S3_CouplePeacock from './components/S3_CouplePeacock';
+import S4_EventsMandapam from './components/S4_EventsMandapam';
+import S5_GalleryDeck from './components/S5_GalleryDeck';
+import S6_GrandFinale from './components/S6_GrandFinale';
 import { weddingAudio } from './utils/weddingAudio';
 
 const FONT_THEMES = {
   set1: {
-    serif: "'Cormorant Garamond', Georgia, serif",
+    heading: "'Marcellus', serif",
     script: "'Great Vibes', cursive",
-    ui: "'Plus Jakarta Sans', sans-serif",
+    serif: "'Cormorant Garamond', Georgia, serif",
   },
   set2: {
-    serif: "'Playfair Display', Georgia, serif",
+    heading: "'Playfair Display', Georgia, serif",
     script: "'Alex Brush', cursive",
-    ui: "'Montserrat', sans-serif",
+    serif: "'Montserrat', sans-serif",
   },
   set3: {
-    serif: "'Cinzel Decorative', Georgia, serif",
+    heading: "'Cinzel', Georgia, serif",
     script: "'Dancing Script', cursive",
-    ui: "'Poppins', sans-serif",
+    serif: "'Lora', Georgia, serif",
   },
   set4: {
-    serif: "'Lora', Georgia, serif",
+    heading: "'Lora', Georgia, serif",
     script: "'Pinyon Script', cursive",
-    ui: "'Inter', sans-serif",
+    serif: "'Poppins', sans-serif",
   },
 };
 
 const FIELD_TO_STAGE = {
-  brideName: 0,
   groomName: 0,
+  brideName: 0,
   weddingDateLabel: 0,
-  storyImages: 1,
-  storyTitles: 1,
-  storyCaptions: 1,
-  ceremonyNames: 2,
-  ceremonyTimes: 2,
-  ceremonyVenues: 2,
+  venueCity: 1,
+  couplePhotos: 2,
+  groomParents: 2,
+  brideParents: 2,
+  ceremonyNames: 3,
+  ceremonyTimes: 3,
+  ceremonyVenues: 3,
   letterHeader: 3,
   letterBody: 3,
-  weddingCountdown: 4,
-  mainVenue: 4,
-  mapUrl: 4,
+  storyImages: 4,
+  storyTitles: 4,
+  storyCaptions: 4,
+  weddingCountdown: 5,
+  mainVenue: 5,
+  mapUrl: 5,
 };
 
 const DEFAULT_STORY_IMAGES = [
@@ -58,10 +63,10 @@ export default function App() {
   const [stage, setStage] = useState(0);
   const [config, setConfig] = useState({});
   const [isEditorMode, setIsEditorMode] = useState(false);
+  const [activeStateKey, setActiveStateKey] = useState(null);
   const [activeSubIndex, setActiveSubIndex] = useState(null);
   const [isMuted, setIsMuted] = useState(false);
 
-  // Listen to Moment Crafter studio parent frame
   useEffect(() => {
     const handleMessage = (e) => {
       if (e.data?.type === 'customize') {
@@ -70,6 +75,9 @@ export default function App() {
           setIsEditorMode(Boolean(e.data.isEditorMode));
         }
       } else if (e.data?.type === 'activeField') {
+        if (e.data.stateKey !== undefined) {
+          setActiveStateKey(e.data.stateKey);
+        }
         if (e.data.index !== undefined) {
           setActiveSubIndex(e.data.index);
         }
@@ -86,7 +94,6 @@ export default function App() {
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
-  // Stop audio cleanly on unmount or when switching to editor mode
   useEffect(() => {
     if (isEditorMode) {
       weddingAudio.stop();
@@ -97,7 +104,7 @@ export default function App() {
     return () => weddingAudio.stop();
   }, []);
 
-  const handleUnseal = () => {
+  const handleOpen = () => {
     if (!isEditorMode) {
       weddingAudio.setMuted(isMuted);
       weddingAudio.start();
@@ -112,54 +119,53 @@ export default function App() {
   };
 
   const fontTheme = FONT_THEMES[config.selectedFontSet] || FONT_THEMES.set1;
-  const brideName = config.brideName || 'Ananya';
   const groomName = config.groomName || 'Aarav';
-  const weddingDateLabel = config.weddingDateLabel || 'December 20, 2026';
+  const brideName = config.brideName || 'Ananya';
+  const weddingDateLabel = config.weddingDateLabel || '20 December 2026';
+  const venueCity = config.venueCity || 'Udaipur, Rajasthan';
   const weddingCountdown = config.weddingCountdown || '2026-12-20T19:00:00';
   const mainVenue = config.mainVenue || 'The Taj Lake Palace, Udaipur, Rajasthan';
   const mapUrl = config.mapUrl ?? 'https://maps.google.com/?q=Taj+Lake+Palace+Udaipur';
+
+  const groomParents = config.groomParents || 'Sri Rajeshwar Sharma & Smt. Sunita Sharma';
+  const brideParents = config.brideParents || 'Sri Devendra Verma & Smt. Meenakshi Verma';
+  const groomPhoto = config.couplePhotos?.[0] || config.groomPhoto || '/templates/others/royal-wedding-invite/groom.jpg';
+  const bridePhoto = config.couplePhotos?.[1] || config.bridePhoto || '/templates/others/royal-wedding-invite/bride.jpg';
+  const groomStyle = config.couplePhotosStyles?.[0] || config.groomPhotoStyle;
+  const brideStyle = config.couplePhotosStyles?.[1] || config.bridePhotoStyle;
+
+  const makeCropStyle = (styleObj) =>
+    styleObj
+      ? {
+          transform: `scale(${styleObj.scale ?? 1})`,
+          objectPosition: `${styleObj.x ?? 50}% ${styleObj.y ?? 25}%`,
+        }
+      : undefined;
+
   const letterHeader = config.letterHeader || 'With the blessings of our families,';
   const letterBody =
     config.letterBody ||
-    'Together with our parents, we joyfully invite you to celebrate the beginning of our forever.\n\nYour presence, laughter, and heartfelt blessings will make our wedding celebration truly unforgettable.';
+    'Together with our parents, we joyfully invite you to grace our sacred wedding celebrations with your presence and blessings.\n\nYour warmth and wishes will make this auspicious union truly unforgettable.';
 
   const stories = useMemo(() => {
     const imgs = config.storyImages || DEFAULT_STORY_IMAGES;
     const styles = config.storyImagesStyles || [];
-    const titles = config.storyTitles || [
-      'First Glance',
-      'She Said Yes',
-      'Forever Begins',
-    ];
+    const titles = config.storyTitles || ['First Glance', 'The Promise', 'Forever Begins'];
     const captions = config.storyCaptions || [
-      'A chance coffee conversation that turned into endless late-night talks.',
-      'Under a sky full of fairy lights, we promised a lifetime together.',
-      'Now we cannot wait to celebrate our wedding day with you by our side.',
+      'A quiet evening conversation that felt like we had known each other for lifetimes.',
+      'Surrounded by warm lights and family smiles, we said yes to forever.',
+      'Counting down the days until we walk around the sacred fire together.',
     ];
-
-    return [0, 1, 2].map((i) => {
-      const styleObj = styles[i];
-      const imageStyle = styleObj
-        ? {
-            transform: `scale(${styleObj.scale ?? 1})`,
-            objectPosition: `${styleObj.x ?? 50}% ${styleObj.y ?? 30}%`,
-          }
-        : undefined;
-      return {
-        image: imgs[i] || DEFAULT_STORY_IMAGES[i],
-        imageStyle,
-        title: titles[i] || `Chapter ${i + 1}`,
-        caption: captions[i] || '',
-      };
-    });
+    return [0, 1, 2].map((i) => ({
+      image: imgs[i] || DEFAULT_STORY_IMAGES[i],
+      imageStyle: makeCropStyle(styles[i]),
+      title: titles[i] || `Moment ${i + 1}`,
+      caption: captions[i] || '',
+    }));
   }, [config.storyImages, config.storyImagesStyles, config.storyTitles, config.storyCaptions]);
 
   const ceremonies = useMemo(() => {
-    const names = config.ceremonyNames || [
-      'Haldi & Mehendi',
-      'Sangeet Celebration',
-      'The Royal Wedding',
-    ];
+    const names = config.ceremonyNames || ['Haldi & Mehendi', 'Sangeet Celebration', 'Shubh Muhurtham'];
     const times = config.ceremonyTimes || [
       'Dec 19, 2026 • 11:00 AM',
       'Dec 19, 2026 • 7:30 PM',
@@ -179,9 +185,9 @@ export default function App() {
 
   return (
     <div style={{ position: 'relative', width: '100vw', height: '100vh', overflow: 'hidden' }}>
-      <RoyalBackdrop
+      <FloatingBell
         currentStage={stage}
-        totalStages={5}
+        totalStages={6}
         isMuted={isMuted}
         onToggleMute={handleToggleMute}
         showAudioToggle={stage >= 1 && !isEditorMode}
@@ -189,51 +195,70 @@ export default function App() {
 
       <AnimatePresence mode="wait">
         {stage === 0 && (
-          <S1_WaxSeal
+          <S1_EntryCover
             key="stage-0"
-            brideName={brideName}
             groomName={groomName}
+            brideName={brideName}
             weddingDateLabel={weddingDateLabel}
-            onUnseal={handleUnseal}
+            venueCity={venueCity}
+            onOpen={handleOpen}
             fontTheme={fontTheme}
           />
         )}
         {stage === 1 && (
-          <S2_StoryDeck
+          <S2_HeroMandapam
             key="stage-1"
-            stories={stories}
-            activeSubIndex={activeSubIndex}
-            isEditorMode={isEditorMode}
+            groomName={groomName}
+            brideName={brideName}
+            weddingDateLabel={weddingDateLabel}
+            venueCity={venueCity}
             onNextStage={() => setStage(2)}
             fontTheme={fontTheme}
           />
         )}
         {stage === 2 && (
-          <S3_Ceremonies
+          <S3_CouplePeacock
             key="stage-2"
-            ceremonies={ceremonies}
+            groomName={groomName}
+            brideName={brideName}
+            groomParents={groomParents}
+            brideParents={brideParents}
+            groomPhoto={groomPhoto}
+            bridePhoto={bridePhoto}
+            groomPhotoStyle={makeCropStyle(groomStyle)}
+            bridePhotoStyle={makeCropStyle(brideStyle)}
+            activeStateKey={activeStateKey}
             activeSubIndex={activeSubIndex}
-            isEditorMode={isEditorMode}
             onNextStage={() => setStage(3)}
             fontTheme={fontTheme}
           />
         )}
         {stage === 3 && (
-          <S4_InvitationLetter
+          <S4_EventsMandapam
             key="stage-3"
+            ceremonies={ceremonies}
             letterHeader={letterHeader}
             letterBody={letterBody}
-            brideName={brideName}
-            groomName={groomName}
+            activeSubIndex={activeSubIndex}
+            activeStateKey={activeStateKey}
             onNextStage={() => setStage(4)}
             fontTheme={fontTheme}
           />
         )}
         {stage === 4 && (
-          <S5_GrandFinale
+          <S5_GalleryDeck
             key="stage-4"
-            brideName={brideName}
+            stories={stories}
+            activeSubIndex={activeSubIndex}
+            onNextStage={() => setStage(5)}
+            fontTheme={fontTheme}
+          />
+        )}
+        {stage === 5 && (
+          <S6_GrandFinale
+            key="stage-5"
             groomName={groomName}
+            brideName={brideName}
             weddingDateLabel={weddingDateLabel}
             weddingCountdown={weddingCountdown}
             mainVenue={mainVenue}

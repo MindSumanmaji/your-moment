@@ -74,3 +74,6 @@ vite.config.js.timestamp-*
 
 # Legacy/Backup folders
 frontend/Lagecy/
+
+# Local reference assets dump
+/assets/

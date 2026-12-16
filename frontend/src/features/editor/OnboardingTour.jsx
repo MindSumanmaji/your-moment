@@ -888,14 +888,14 @@ const TOUR_STEPS_CONFIG = {
       formStep: 1,
       selector: '[data-tour="moment-name"]',
       title: 'Moment Name',
-      text: 'Give your royal wedding invitation a memorable title.',
+      text: 'Give your Kalyana Mandapam wedding invitation a memorable title.',
       placement: 'bottom'
     },
     {
       formStep: 1,
       selector: '[data-tour="font-theme"]',
       title: 'Typography Theme',
-      text: 'Pick a classic or modern royal wedding font pairing.',
+      text: 'Pick a classic temple or modern serif wedding font pairing.',
       stateKey: 'selectedFontSet',
       placement: 'bottom'
     },
@@ -903,48 +903,48 @@ const TOUR_STEPS_CONFIG = {
       formStep: 1,
       selector: '[data-tour="next-step"]',
       title: 'Next Step',
-      text: 'Proceed to enter the bride, groom, and wedding date.',
+      text: 'Proceed to enter couple names, portraits, and parent blessings.',
       placement: 'top'
     },
     {
       formStep: 2,
-      selector: '[data-tour="field-brideName"] input',
-      title: 'Couple & Date',
-      text: 'Add the bride & groom names along with the wedding date and countdown time.',
-      stateKey: 'brideName',
+      selector: '[data-tour="field-groomName"] input',
+      title: 'Couple & Portraits',
+      text: 'Add Groom & Bride names, upload 2 peacock-arch portraits, and add parent blessing lines.',
+      stateKey: 'groomName',
       placement: 'bottom'
     },
     {
       formStep: 3,
-      selector: '[data-tour="field-storyImages"]',
-      title: 'Our Story Deck',
-      text: 'Upload 3 pre-wedding or engagement photos with short milestones.',
-      stateKey: 'storyImages',
-      index: 0,
-      placement: 'bottom'
-    },
-    {
-      formStep: 4,
       selector: '[data-tour="field-ceremonyNames"]',
-      title: 'Ceremony Cards',
-      text: 'Customize the 3 interactive ceremony cards guests tap to reveal.',
+      title: 'Ceremonies & Blessing',
+      text: 'Customize the 3 interactive ceremony cards and family invitation note.',
       stateKey: 'ceremonyNames',
       index: 0,
       placement: 'bottom'
     },
     {
+      formStep: 4,
+      selector: '[data-tour="field-storyImages"]',
+      title: 'Couple Gallery',
+      text: 'Upload 3 couple journey photos with short captions.',
+      stateKey: 'storyImages',
+      index: 0,
+      placement: 'bottom'
+    },
+    {
       formStep: 5,
-      selector: '[data-tour="field-letterBody"] textarea',
-      title: 'Blessing & Venue',
-      text: 'Write your family invitation note, main venue, and optional Google Maps link.',
-      stateKey: 'letterBody',
+      selector: '[data-tour="field-mainVenue"] input',
+      title: 'Countdown & Venue',
+      text: 'Set the Muhurtham countdown time, venue address, and Google Maps link.',
+      stateKey: 'mainVenue',
       placement: 'bottom'
     },
     {
       formStep: 5,
       selector: '[data-tour="share-btn"]',
       title: 'Share Invitation',
-      text: 'Create and share your interactive wedding invitation link!',
+      text: 'Create and share your interactive Kalyana Mandapam invitation link!',
       placement: 'top'
     }
   ]

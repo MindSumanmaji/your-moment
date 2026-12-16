@@ -816,22 +816,22 @@ export const templates = [
     },
     {
         id: 'royal-wedding-invite',
-        title: "Royal Wedding Invite",
+        title: "Kalyana Mandapam",
         category: "others",
         img: "/assets/templates-thumbnails/royal-wedding-invite.jpg",
-        desc: "An interactive 5-stage royal wedding invitation with a wax-seal reveal, couple story deck, ceremony cards, blessing letter, live countdown, and map link.",
+        desc: "An interactive 6-stage South Indian temple wedding invitation with parchment cover, procession hero, peacock-arch portraits, ceremonies, gallery, and carved countdown.",
         url: "/templates/others/royal-wedding-invite/index.html",
         features: [
-            { emoji: "💌", text: "Interactive crimson wax-seal unsealing" },
-            { emoji: "🪔", text: "Tap-to-reveal ceremonies & couple story deck" },
-            { emoji: "⏳", text: "Live wedding countdown & Google Maps venue link" }
+            { emoji: "🛕", text: "Sacred parchment cover & temple procession hero" },
+            { emoji: "🦚", text: "Peacock-on-arch couple portraits & ceremony cards" },
+            { emoji: "⏳", text: "Carved Muhurtham countdown & Google Maps link" }
         ],
         steps: [
             { title: "General Settings", fields: ['font_set'] },
-            { title: "Couple & Date", fields: ['couple_details'] },
-            { title: "Our Story", fields: ['wedding_story_cards'] },
-            { title: "Ceremonies", fields: ['wedding_ceremonies'] },
-            { title: "Invitation & Venue", fields: ['letter_header', 'letter_body', 'venue_details'] }
+            { title: "Couple & Date", fields: ['couple_details', 'couple_portraits', 'parent_blessings'] },
+            { title: "Ceremonies & Note", fields: ['wedding_ceremonies', 'letter_header', 'letter_body'] },
+            { title: "Our Journey", fields: ['wedding_story_cards'] },
+            { title: "Venue & Countdown", fields: ['venue_details'] }
         ],
         schema: [
             {
@@ -839,26 +839,19 @@ export const templates = [
                 type: 'select',
                 label: 'Font Theme',
                 options: [
-                    { label: 'Royal Classic (Cormorant & Great Vibes)', value: 'set1' },
+                    { label: 'Temple Classic (Marcellus & Great Vibes)', value: 'set1' },
                     { label: 'Modern Velvet (Playfair & Alex Brush)', value: 'set2' },
-                    { label: 'Heritage Palace (Cinzel & Dancing Script)', value: 'set3' },
-                    { label: 'Minimalist Signature (Lora & Pinyon Script)', value: 'set4' }
+                    { label: 'Chiseled Heritage (Cinzel & Dancing Script)', value: 'set3' },
+                    { label: 'Soft Elegance (Lora & Pinyon Script)', value: 'set4' }
                 ],
                 stateKey: 'selectedFontSet'
             },
             {
                 id: 'couple_details',
                 type: 'text-group',
-                label: 'Couple & Wedding Date',
+                label: 'Couple & Wedding Particulars',
                 stateKey: 'couple_details',
                 fields: [
-                    {
-                        id: 'bride_name',
-                        label: 'Bride Name',
-                        placeholder: 'e.g. Ananya',
-                        stateKey: 'brideName',
-                        maxLength: 24
-                    },
                     {
                         id: 'groom_name',
                         label: 'Groom Name',
@@ -867,31 +860,56 @@ export const templates = [
                         maxLength: 24
                     },
                     {
+                        id: 'bride_name',
+                        label: 'Bride Name',
+                        placeholder: 'e.g. Ananya',
+                        stateKey: 'brideName',
+                        maxLength: 24
+                    },
+                    {
                         id: 'wedding_date_label',
                         label: 'Display Date',
-                        placeholder: 'e.g. December 20, 2026',
+                        placeholder: 'e.g. 20 December 2026',
                         stateKey: 'weddingDateLabel',
                         maxLength: 32
                     },
                     {
-                        id: 'wedding_countdown',
-                        label: 'Countdown Date & Time',
-                        placeholder: 'e.g. 2026-12-20T19:00:00',
-                        stateKey: 'weddingCountdown',
-                        maxLength: 32
+                        id: 'venue_city',
+                        label: 'Wedding City',
+                        placeholder: 'e.g. Udaipur, Rajasthan',
+                        stateKey: 'venueCity',
+                        maxLength: 40
                     }
                 ]
             },
             {
-                id: 'wedding_story_cards',
-                type: 'grouped-array',
-                label: 'Our Story Cards',
-                description: 'Add 3 memorable photos and milestones of your journey.',
-                count: 3,
+                id: 'couple_portraits',
+                type: 'image-gallery',
+                label: 'Couple Peacock-Arch Portraits',
+                description: 'Photo 1 is Groom portrait, Photo 2 is Bride portrait.',
+                maxCount: 2,
+                stateKey: 'couplePhotos'
+            },
+            {
+                id: 'parent_blessings',
+                type: 'text-group',
+                label: 'Parents Blessing Lines',
+                stateKey: 'parent_blessings',
                 fields: [
-                    { type: 'image', label: 'Photo', stateKey: 'storyImages' },
-                    { type: 'text', label: 'Milestone Title', stateKey: 'storyTitles', placeholder: 'e.g. First Glance', maxLength: 32 },
-                    { type: 'textarea', label: 'Short Caption', stateKey: 'storyCaptions', placeholder: 'Share a short memory...', maxLength: 140 }
+                    {
+                        id: 'groom_parents',
+                        label: 'Groom Parents (Son of)',
+                        placeholder: 'e.g. Sri Rajeshwar Sharma & Smt. Sunita Sharma',
+                        stateKey: 'groomParents',
+                        maxLength: 70
+                    },
+                    {
+                        id: 'bride_parents',
+                        label: 'Bride Parents (Daughter of)',
+                        placeholder: 'e.g. Sri Devendra Verma & Smt. Meenakshi Verma',
+                        stateKey: 'brideParents',
+                        maxLength: 70
+                    }
                 ]
             },
             {
@@ -923,14 +941,33 @@ export const templates = [
                 maxLength: 320
             },
             {
+                id: 'wedding_story_cards',
+                type: 'grouped-array',
+                label: 'Couple Journey Gallery',
+                description: 'Add 3 couple photos and short milestones.',
+                count: 3,
+                fields: [
+                    { type: 'image', label: 'Photo', stateKey: 'storyImages' },
+                    { type: 'text', label: 'Milestone Title', stateKey: 'storyTitles', placeholder: 'e.g. First Glance', maxLength: 32 },
+                    { type: 'textarea', label: 'Short Caption', stateKey: 'storyCaptions', placeholder: 'Share a short memory...', maxLength: 140 }
+                ]
+            },
+            {
                 id: 'venue_details',
                 type: 'text-group',
-                label: 'Main Venue & Map Link',
+                label: 'Countdown & Mandapam Venue',
                 stateKey: 'venue_details',
                 fields: [
                     {
+                        id: 'wedding_countdown',
+                        label: 'Countdown Date & Time',
+                        placeholder: 'e.g. 2026-12-20T19:00:00',
+                        stateKey: 'weddingCountdown',
+                        maxLength: 32
+                    },
+                    {
                         id: 'main_venue',
-                        label: 'Main Wedding Venue',
+                        label: 'Main Mandapam Venue',
                         placeholder: 'e.g. The Taj Lake Palace, Udaipur, Rajasthan',
                         stateKey: 'mainVenue',
                         maxLength: 90
@@ -947,29 +984,20 @@ export const templates = [
         ],
         defaults: {
             selectedFontSet: 'set1',
-            brideName: 'Ananya',
             groomName: 'Aarav',
-            weddingDateLabel: 'December 20, 2026',
-            weddingCountdown: '2026-12-20T19:00:00',
-            storyImages: [
-                '/templates/others/royal-wedding-invite/story1.jpg',
-                '/templates/others/royal-wedding-invite/story2.jpg',
-                '/templates/others/royal-wedding-invite/story3.jpg'
+            brideName: 'Ananya',
+            weddingDateLabel: '20 December 2026',
+            venueCity: 'Udaipur, Rajasthan',
+            couplePhotos: [
+                '/templates/others/royal-wedding-invite/groom.jpg',
+                '/templates/others/royal-wedding-invite/bride.jpg'
             ],
-            storyTitles: [
-                'First Glance',
-                'She Said Yes',
-                'Forever Begins'
-            ],
-            storyCaptions: [
-                'A chance coffee conversation that turned into endless late-night talks.',
-                'Under a sky full of fairy lights, we promised a lifetime together.',
-                'Now we cannot wait to celebrate our wedding day with you by our side.'
-            ],
+            groomParents: 'Sri Rajeshwar Sharma & Smt. Sunita Sharma',
+            brideParents: 'Sri Devendra Verma & Smt. Meenakshi Verma',
             ceremonyNames: [
                 'Haldi & Mehendi',
                 'Sangeet Celebration',
-                'The Royal Wedding'
+                'Shubh Muhurtham'
             ],
             ceremonyTimes: [
                 'Dec 19, 2026 • 11:00 AM',
@@ -982,7 +1010,23 @@ export const templates = [
                 'Grand Mandap, Lake Palace'
             ],
             letterHeader: 'With the blessings of our families,',
-            letterBody: 'Together with our parents, we joyfully invite you to celebrate the beginning of our forever.\n\nYour presence, laughter, and heartfelt blessings will make our wedding celebration truly unforgettable.',
+            letterBody: 'Together with our parents, we joyfully invite you to grace our sacred wedding celebrations with your presence and blessings.\n\nYour warmth and wishes will make this auspicious union truly unforgettable.',
+            storyImages: [
+                '/templates/others/royal-wedding-invite/story1.jpg',
+                '/templates/others/royal-wedding-invite/story2.jpg',
+                '/templates/others/royal-wedding-invite/story3.jpg'
+            ],
+            storyTitles: [
+                'First Glance',
+                'The Promise',
+                'Forever Begins'
+            ],
+            storyCaptions: [
+                'A quiet evening conversation that felt like we had known each other for lifetimes.',
+                'Surrounded by warm lights and family smiles, we said yes to forever.',
+                'Counting down the days until we walk around the sacred fire together.'
+            ],
+            weddingCountdown: '2026-12-20T19:00:00',
             mainVenue: 'The Taj Lake Palace, Udaipur, Rajasthan',
             mapUrl: 'https://maps.google.com/?q=Taj+Lake+Palace+Udaipur'
         }
