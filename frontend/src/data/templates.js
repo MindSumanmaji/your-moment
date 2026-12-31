@@ -765,12 +765,12 @@ export const templates = [
                 id: 'new_year_memories',
                 type: 'grouped-array',
                 label: 'Memories',
-                description: 'Add your 4 key memories of the year.',
-                count: 4,
+                description: 'Add 8 key memories of the year (First 4 appear as classic circles, next 4 as Arch, Polaroid, 4-Photo Collage, and Octagon frames).',
+                count: 8,
                 fields: [
                     { type: 'text', label: 'Month', stateKey: 'memoryMonths', placeholder: 'e.g. FEB', maxLength: 10 },
-                    { type: 'image', label: 'Photo', stateKey: 'memoryImages', cropShape: 'round' },
-                    { type: 'text', label: 'Caption', stateKey: 'memoryCaptions', placeholder: 'e.g. Cold mornings...', maxLength: 60 }
+                    { type: 'image', label: 'Photo', stateKey: 'memoryImages', cropShape: 'rect' },
+                    { type: 'text', label: 'Caption', stateKey: 'memoryCaptions', placeholder: 'e.g. Cold mornings...', maxLength: 80 }
                 ]
             },
             {
@@ -797,18 +797,26 @@ export const templates = [
             oldYear: '2025',
             newYear: '2026',
             recipientLabel: 'My Beloved Family',
-            memoryMonths: ['FEB', 'MAY', 'AUG', 'NOV'],
+            memoryMonths: ['FEB', 'MAY', 'AUG', 'NOV', 'DEC', 'EVE', 'COLLAGE', 'FOREVER'],
             memoryImages: [
                 '/templates/festivals/happy-new-year/memory1.png',
                 '/templates/festivals/happy-new-year/memory2.png',
                 '/templates/festivals/happy-new-year/memory3.png',
-                '/templates/festivals/happy-new-year/memory4.png'
+                '/templates/festivals/happy-new-year/memory4.png',
+                '/templates/festivals/happy-new-year/memory5.jpg',
+                '/templates/festivals/happy-new-year/memory6.jpg',
+                '/templates/festivals/happy-new-year/memory7.jpg',
+                '/templates/festivals/happy-new-year/memory8.jpg'
             ],
             memoryCaptions: [
                 'The year started with quiet promises and cold mornings.',
                 'The best conversations always happened after 2 AM.',
                 'A weekend that felt like a lifetime in the best way.',
-                'And the best is yet to come...'
+                'And the best is yet to come...',
+                'Rainy cafe windows, steaming cups, and effortless laughter.',
+                'Sparklers under golden rooftop skies as the city lights woke up.',
+                'Four favorite snapshots woven into one unforgettable year.',
+                'Standing beneath midnight fireworks, ready for every tomorrow.'
             ],
             letterBody: 'Thank you for being my greatest blessing in {oldYear}. Through every storm and every smile, you were my home.\n\nAs {newYear} begins, I wish you endless joy, warm mornings, and every dream you deserve. 🌻\n\nHappy New Year — here\'s to us, always.\n\nWith all my love,',
             promiseLine: 'I promise to be the anchor when the waves are high and the lighthouse when the night is dark. Together, we are unstoppable.'

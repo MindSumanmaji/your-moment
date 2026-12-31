@@ -109,18 +109,26 @@ const App = () => {
   const letterBody      = config.letterBody || 'Thank you for being my greatest blessing in {oldYear}. Through every storm and every smile, you were my home.\n\nAs {newYear} begins, I wish you endless joy, warm mornings, and every dream you deserve. 🌻\n\nHappy New Year — here\'s to us, always.\n\nWith all my love,';
   const promiseLine     = config.promiseLine || 'I promise to be the anchor when the waves are high and the lighthouse when the night is dark. Together, we are unstoppable.';
 
-  const memoryMonths    = config.memoryMonths || ['FEB', 'MAY', 'AUG', 'NOV'];
+  const memoryMonths    = config.memoryMonths || ['FEB', 'MAY', 'AUG', 'NOV', 'DEC', 'EVE', 'COLLAGE', 'FOREVER'];
   const memoryImages    = config.memoryImages || [
     '/templates/festivals/happy-new-year/memory1.png',
     '/templates/festivals/happy-new-year/memory2.png',
     '/templates/festivals/happy-new-year/memory3.png',
-    '/templates/festivals/happy-new-year/memory4.png'
+    '/templates/festivals/happy-new-year/memory4.png',
+    '/templates/festivals/happy-new-year/memory5.jpg',
+    '/templates/festivals/happy-new-year/memory6.jpg',
+    '/templates/festivals/happy-new-year/memory7.jpg',
+    '/templates/festivals/happy-new-year/memory8.jpg'
   ];
   const memoryCaptions  = config.memoryCaptions || [
     'The year started with quiet promises and cold mornings.',
     'The best conversations always happened after 2 AM.',
     'A weekend that felt like a lifetime in the best way.',
-    'And the best is yet to come...'
+    'And the best is yet to come...',
+    'Rainy cafe windows, steaming cups, and effortless laughter.',
+    'Sparklers under golden rooftop skies as the city lights woke up.',
+    'Four favorite snapshots woven into one unforgettable year.',
+    'Standing beneath midnight fireworks, ready for every tomorrow.'
   ];
 
   const SlideComponent = SLIDES[slide];
